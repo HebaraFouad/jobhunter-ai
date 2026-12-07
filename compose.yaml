@@ -1,0 +1,17 @@
+# CasaOS / serveur personnel. Données persistantes dans /DATA/AppData/jobhunter.
+# Avant le premier lancement : sudo mkdir -p /DATA/AppData/jobhunter && sudo chown 1000:1000 /DATA/AppData/jobhunter
+name: jobhunter
+services:
+  jobhunter:
+    build: .
+    image: jobhunter:local
+    container_name: jobhunter
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+      HOST: 0.0.0.0
+      TZ: Europe/Paris
+    ports:
+      - "3000:3000"
+    volumes:
+      - /DATA/AppData/jobhunter:/app/data
